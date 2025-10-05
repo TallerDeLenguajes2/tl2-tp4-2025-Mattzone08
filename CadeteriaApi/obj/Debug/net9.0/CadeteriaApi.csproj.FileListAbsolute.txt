@@ -33,3 +33,7 @@ D:\Matias\Maty-Facultad\Taller2\TP04-MedinaJorgeMatias\tl2-tp4-2025-Mattzone08\C
 D:\Matias\Maty-Facultad\Taller2\TP04-MedinaJorgeMatias\tl2-tp4-2025-Mattzone08\CadeteriaApi\obj\Debug\net9.0\CadeteriaApi.pdb
 D:\Matias\Maty-Facultad\Taller2\TP04-MedinaJorgeMatias\tl2-tp4-2025-Mattzone08\CadeteriaApi\obj\Debug\net9.0\CadeteriaApi.genruntimeconfig.cache
 D:\Matias\Maty-Facultad\Taller2\TP04-MedinaJorgeMatias\tl2-tp4-2025-Mattzone08\CadeteriaApi\obj\Debug\net9.0\ref\CadeteriaApi.dll
+D:\Matias\Maty-Facultad\Taller2\TP04-MedinaJorgeMatias\tl2-tp4-2025-Mattzone08\CadeteriaApi\bin\Debug\net9.0\Cadeteria.json
+D:\Matias\Maty-Facultad\Taller2\TP04-MedinaJorgeMatias\tl2-tp4-2025-Mattzone08\CadeteriaApi\bin\Debug\net9.0\Cadetes.json
+D:\Matias\Maty-Facultad\Taller2\TP04-MedinaJorgeMatias\tl2-tp4-2025-Mattzone08\CadeteriaApi\bin\Debug\net9.0\Pedidos.json
+D:\Matias\Maty-Facultad\Taller2\TP04-MedinaJorgeMatias\tl2-tp4-2025-Mattzone08\CadeteriaApi\obj\Debug\net9.0\CadeteriaApi.sourcelink.json

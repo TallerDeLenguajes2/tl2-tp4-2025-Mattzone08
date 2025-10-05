@@ -219,12 +219,23 @@ namespace EspacioClases
                 cadetes = new List<Cadete>();
                 pedidos = new List<Pedido>();
             }
+            
+            public void AgregarListaCadetes(List<Cadete> cadetes)
+            {
+                this.Cadetes = cadetes;
+            }
+
+            public void AgregarListaPedidos(List<Pedido> pedidos)
+            {
+                this.Pedidos = pedidos;
+            }
+
 
             // Métodos principales
-            public void AltaPedido(Pedido nuevo)
-            {
-                pedidos.Add(nuevo);
-            }
+        public void AltaPedido(Pedido nuevo)
+        {
+            pedidos.Add(nuevo);
+        }
 
             public bool AsignarCadeteAPedido(int nroPedido, int idCadete)
             {
@@ -254,13 +265,18 @@ namespace EspacioClases
             public bool ReasignarPedido(int nroPedido, int nuevoIdCadete)
             {
                 var pedido = pedidos.FirstOrDefault(p => p.Nro == nroPedido);
-                var cadete = cadetes.FirstOrDefault(c => c.Id == nuevoIdCadete);
+                var nuevoCadete = cadetes.FirstOrDefault(c => c.Id == nuevoIdCadete);
 
-                if (pedido != null && cadete != null && pedido.Estado == EstadoPedido.Asignado)
+                if (pedido == null || nuevoCadete == null)
+                    return false;
+
+                if (pedido.Cadete != null && pedido.Estado == EstadoPedido.Asignado)
                 {
-                    pedido.Cadete = cadete;
+                    pedido.Cadete = nuevoCadete;
+                    // sigue en estado "Asignado"
                     return true;
                 }
+
                 return false;
             }
 

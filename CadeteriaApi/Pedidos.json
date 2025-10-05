@@ -1,0 +1,19 @@
+[
+  {
+    "Cliente": {
+      "Nombre": "Homero",
+      "Direccion": "Av Falsa 123",
+      "Telefono": "381555",
+      "DatosReferenciaDireccion": "Casa con reja verde"
+    },
+    "Estado": 1,
+    "Nro": 1,
+    "Cadete": {
+      "Id": 2,
+      "Nombre": "Mar\u00EDa",
+      "Direccion": "Calle 2",
+      "Telefono": "381222"
+    },
+    "Obs": "Entrega de prueba"
+  }
+]

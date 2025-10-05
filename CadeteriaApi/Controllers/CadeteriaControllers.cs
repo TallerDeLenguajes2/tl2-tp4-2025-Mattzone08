@@ -7,33 +7,26 @@ namespace CadeteriaApi.Controllers
     [Route("api/[controller]")]
     public class CadeteriaController : ControllerBase
     {
-        // Cadeteria en memoria (con datos semilla)
-        private static Cadeteria cadeteria;
+        private Cadeteria cadeteria;
+        private AccesoADatosCadeteria ADCadeteria;
+        private AccesoADatosCadetes ADCadetes;
+        private AccesoADatosPedidos ADPedidos;
 
-        // Constructor estático para inicializar datos al arrancar
-        static CadeteriaController()
+        public CadeteriaController()
         {
-            var cadetes = new List<Cadete>
-            {
-                new Cadete { Id = 1, Nombre = "Juan", Direccion = "Calle 1", Telefono = "381111" },
-                new Cadete { Id = 2, Nombre = "María", Direccion = "Calle 2", Telefono = "381222" }
-            };
+            // Inicializamos las clases de acceso a datos
+            ADCadeteria = new AccesoADatosCadeteria();
+            ADCadetes = new AccesoADatosCadetes();
+            ADPedidos = new AccesoADatosPedidos();
 
-            cadeteria = new Cadeteria("Mi Cadetería", "381-1234567", cadetes);
+            // Obtenemos la cadetería desde Cadeteria.json
+            cadeteria = ADCadeteria.Obtener();
 
-            // Pedido de prueba
-            cadeteria.AltaPedido(new Pedido
-            {
-                Nro = 1,
-                Obs = "Entrega de prueba",
-                Cliente = new Cliente
-                {
-                    Nombre = "Homero",
-                    Direccion = "Av Falsa 123",
-                    Telefono = "381555",
-                    DatosReferenciaDireccion = "Casa con reja verde"
-                }
-            });
+            // Le agregamos los cadetes desde Cadetes.json
+            cadeteria.AgregarListaCadetes(ADCadetes.Obtener());
+
+            // Le agregamos los pedidos desde Pedidos.json
+            cadeteria.AgregarListaPedidos(ADPedidos.Obtener());
         }
 
         // GET: api/cadeteria/pedidos
@@ -62,6 +55,7 @@ namespace CadeteriaApi.Controllers
         public ActionResult AddPedido([FromBody] Pedido nuevoPedido)
         {
             cadeteria.AltaPedido(nuevoPedido);
+            ADPedidos.Guardar(cadeteria.Pedidos); // Guardamos en JSON
             return CreatedAtAction(nameof(GetPedidos), new { id = nuevoPedido.Nro }, nuevoPedido.ToDTO());
         }
 
@@ -72,6 +66,7 @@ namespace CadeteriaApi.Controllers
             if (!cadeteria.AsignarCadeteAPedido(nroPedido, idCadete))
                 return NotFound("Pedido o cadete no válido, o el pedido no estaba pendiente");
 
+            ADPedidos.Guardar(cadeteria.Pedidos); // Guardamos cambios
             return Ok("Pedido asignado correctamente");
         }
 
@@ -82,6 +77,7 @@ namespace CadeteriaApi.Controllers
             if (!cadeteria.CambiarEstadoPedido(nroPedido, nuevoEstado))
                 return NotFound("Pedido no encontrado");
 
+            ADPedidos.Guardar(cadeteria.Pedidos); // Guardamos cambios
             return Ok("Estado cambiado correctamente");
         }
 
@@ -92,6 +88,7 @@ namespace CadeteriaApi.Controllers
             if (!cadeteria.ReasignarPedido(nroPedido, nuevoIdCadete))
                 return NotFound("Pedido o cadete no encontrado, o pedido no estaba asignado");
 
+            ADPedidos.Guardar(cadeteria.Pedidos); // Guardamos cambios
             return Ok("Cadete reasignado correctamente");
         }
     }

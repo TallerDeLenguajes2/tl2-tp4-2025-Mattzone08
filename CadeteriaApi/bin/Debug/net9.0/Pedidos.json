@@ -1,0 +1,14 @@
+[
+  {
+    "nro": 1,
+    "obs": "Entrega de prueba",
+    "cliente": {
+      "nombre": "Homero",
+      "direccion": "Av Falsa 123",
+      "telefono": "381555",
+      "datosReferenciaDireccion": "Casa con reja verde"
+    },
+    "estado": 0,
+    "cadete": null
+  }
+]
